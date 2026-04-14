@@ -10,7 +10,7 @@ export class UserController {
   @UseGuards(JwtGuard)
   @Get('profile')
   getProfile(@GetUser() user) {
-  return this.userService.getMe(user.userId);
-}
+    return this.userService.getMe(user.id);
+  }
   
 }
