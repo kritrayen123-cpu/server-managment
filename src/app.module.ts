@@ -8,6 +8,9 @@ import { UserModule } from './user/user.module';
 import { ServerModule } from './server/server.module';
 import { JobModule } from './job/job.module';
 import { BullModule } from '@nestjs/bullmq';
+import { TechInstallModule } from './tech-install/tech-install.module';
+import { GitRepoModule } from './git-repo/git-repo.module';
+import { ConfigFileModule } from './config-file/config-file.module';
 
 @Module({
   imports: [
@@ -22,6 +25,9 @@ import { BullModule } from '@nestjs/bullmq';
         port: 6379,
       },
     }),
+    TechInstallModule,
+    GitRepoModule,
+    ConfigFileModule,
   ],
   controllers: [AppController],
   providers: [AppService, PrismaService],

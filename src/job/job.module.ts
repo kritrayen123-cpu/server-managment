@@ -16,5 +16,6 @@ import { ServerModule } from '../server/server.module';
   ],
   controllers: [JobController],
   providers: [JobService, JobsProcessor],
+  exports: [JobService],
 })
 export class JobModule {}
