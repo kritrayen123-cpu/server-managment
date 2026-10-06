@@ -11,7 +11,7 @@ export class JobService {
     @InjectQueue('jobs') private jobsQueue: Queue,
   ) {}
 
-  async create(userId: string, dto: CreateJobDto) {
+  async create(userId: string, dto: CreateJobDto, extra: Record<string, any> = {}) {
     const job = await this.prisma.job.create({
       data: {
         server_id: dto.server_id,
@@ -20,13 +20,13 @@ export class JobService {
       },
     });
 
-    // 2. push to BullMQ queue
     await this.jobsQueue.add('execute', {
       jobId: job.id,
       serverId: dto.server_id,
       userId,
       command: dto.command,
       type: dto.type,
+      ...extra,
     });
 
     return job;

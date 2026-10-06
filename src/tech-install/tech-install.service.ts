@@ -1,19 +1,22 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateTechInstallDto } from '../dtos/create-tech-install.dto';
+import { JobService } from '../job/job.service';
 
 @Injectable()
 export class TechInstallService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private jobService: JobService,
+  ) {}
 
   async create(userId: string, serverId: string, dto: CreateTechInstallDto) {
-    // Verify server belongs to user
     const server = await this.prisma.server.findFirst({
       where: { id: serverId, user_id: userId },
     });
     if (!server) throw new NotFoundException('Server not found');
 
-    return this.prisma.techInstall.create({
+    const techInstall = await this.prisma.techInstall.create({
       data: {
         server_id: serverId,
         tech_name: dto.tech_name,
@@ -21,10 +24,21 @@ export class TechInstallService {
         status: 'PENDING',
       },
     });
+
+    await this.jobService.create(
+      userId,
+      {
+        server_id: serverId,
+        type: 'INSTALL',
+        command: `install ${dto.tech_name}@${dto.version}`,
+      },
+      { tech: dto.tech_name, techInstallId: techInstall.id },
+    );
+
+    return techInstall;
   }
 
   async findAll(userId: string, serverId: string) {
-    // Verify server belongs to user
     const server = await this.prisma.server.findFirst({
       where: { id: serverId, user_id: userId },
     });
