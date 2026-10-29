@@ -11,6 +11,7 @@ import { BullModule } from '@nestjs/bullmq';
 import { TechInstallModule } from './tech-install/tech-install.module';
 import { GitRepoModule } from './git-repo/git-repo.module';
 import { ConfigFileModule } from './config-file/config-file.module';
+import { MonitoringModule } from './monitoring/monitoring.module';
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { ConfigFileModule } from './config-file/config-file.module';
     TechInstallModule,
     GitRepoModule,
     ConfigFileModule,
+    MonitoringModule,
   ],
   controllers: [AppController],
   providers: [AppService, PrismaService],
